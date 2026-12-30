@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Temas (verde-escuro por defeito). Valores em "R G B" para suportar opacidade no Tailwind. */
+:root,
+:root[data-tema="floresta"] {
+  --brand-50: 240 253 244;
+  --brand-100: 220 252 231;
+  --brand-200: 187 247 208;
+  --brand-300: 134 239 172;
+  --brand-400: 74 222 128;
+  --brand-500: 34 160 90;
+  --brand-600: 22 130 72;
+  --brand-700: 21 101 58;
+  --brand-800: 20 83 45;
+  --brand-900: 15 61 36;
+}
+:root[data-tema="esmeralda"] {
+  --brand-50: 236 253 245;
+  --brand-100: 209 250 229;
+  --brand-200: 167 243 208;
+  --brand-300: 110 231 183;
+  --brand-400: 52 211 153;
+  --brand-500: 16 185 129;
+  --brand-600: 5 150 105;
+  --brand-700: 4 120 87;
+  --brand-800: 6 95 70;
+  --brand-900: 6 78 59;
+}
+:root[data-tema="petroleo"] {
+  --brand-50: 240 253 250;
+  --brand-100: 204 251 241;
+  --brand-200: 153 246 228;
+  --brand-300: 94 234 212;
+  --brand-400: 45 212 191;
+  --brand-500: 20 160 150;
+  --brand-600: 13 125 120;
+  --brand-700: 15 100 98;
+  --brand-800: 17 80 80;
+  --brand-900: 19 60 62;
+}
+
+html,
+body {
+  background: #f3f5f4;
+  color: #0f172a;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-densidade="compacta"] .tabela td,
+:root[data-densidade="compacta"] .tabela th {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+*:focus-visible {
+  outline: 2px solid rgb(var(--brand-500));
+  outline-offset: 2px;
+}
+
+/* ---------- Impressão ---------- */
+.so-impressao {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+  }
+  .nao-imprimir {
+    display: none !important;
+  }
+  .so-impressao {
+    display: block !important;
+  }
+  .area-impressao {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+  }
+  @page {
+    margin: 10mm;
+  }
+}
+
+.papel-termico-58 {
+  width: 58mm;
+}
+.papel-termico-80 {
+  width: 80mm;
+}
+.papel-a4 {
+  width: 210mm;
+  min-height: 297mm;
+}
